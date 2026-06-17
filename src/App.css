@@ -1,0 +1,79 @@
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  padding: 20px;
+  background-color: #111;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.search-bar button {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.song-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  background-color: white;
+  text-align: center;
+}
+
+.song-card h2 {
+  font-size: 20px;
+}
+
+.song-card a {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  color: white;
+  background-color: #222;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.song-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.song-detail {
+  margin-top: 24px;
+}
+
+.detail-image {
+  max-width: 350px;
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
