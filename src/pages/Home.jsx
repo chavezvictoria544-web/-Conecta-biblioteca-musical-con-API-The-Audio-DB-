@@ -2,12 +2,13 @@ import { useState } from "react";
 import SearchBar from "../components/SearchBar/SearchBar";
 import SearchResults from "../components/SearchResults/SearchResults";
 import useFetch from "../hooks/useFetch";
+import { Main, Title, Message, RetryButton } from "./Home.styles";
 
 function Home() {
   const [artist, setArtist] = useState("Coldplay");
 
   const artistFormatted = encodeURIComponent(artist);
-const url = `https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s=${artistFormatted}`;
+  const url = `https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s=${artistFormatted}`;
 
   const { data, loading, error, refetch } = useFetch(url);
 
@@ -29,17 +30,19 @@ const url = `https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s=${artist
   };
 
   return (
-    <main>
-      <h1>Biblioteca Musical</h1>
+    <Main>
+      <Title>Biblioteca Musical</Title>
 
       <SearchBar onSearch={handleSearch} />
 
-      {loading && <p>Cargando...</p>}
+      {loading && <Message>Cargando...</Message>}
 
       {error && (
         <div>
-          <p>Hubo un problema al cargar los datos. Intenta nuevamente.</p>
-          <button onClick={refetch}>Reintentar</button>
+          <Message $type="error">
+            Hubo un problema al cargar los datos. Intenta nuevamente.
+          </Message>
+          <RetryButton onClick={refetch}>Reintentar</RetryButton>
         </div>
       )}
 
@@ -48,9 +51,9 @@ const url = `https://www.theaudiodb.com/api/v1/json/2/searchalbum.php?s=${artist
       )}
 
       {!loading && !error && songs.length === 0 && (
-        <p>No se encontraron resultados.</p>
+        <Message>No se encontraron resultados.</Message>
       )}
-    </main>
+    </Main>
   );
 }
 

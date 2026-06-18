@@ -1,5 +1,15 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
+import {
+  Main,
+  BackLink,
+  DetailCard,
+  DetailImage,
+  DetailTitle,
+  DetailText,
+  Message,
+  RetryButton,
+} from "./SongDetail.styles";
 
 function SongDetail() {
   const { id } = useParams();
@@ -11,60 +21,58 @@ function SongDetail() {
   const album = data?.album?.[0];
 
   return (
-    <main>
-      <Link to="/">Volver al inicio</Link>
+    <Main>
+      <BackLink to="/">Volver al inicio</BackLink>
 
-      {loading && <p>Cargando detalles...</p>}
+      {loading && <Message>Cargando detalles...</Message>}
 
       {error && (
         <div>
-          <p>Hubo un problema al cargar los detalles. Intenta nuevamente.</p>
-          <button onClick={refetch}>Reintentar</button>
+          <Message $type="error">
+            Hubo un problema al cargar los detalles. Intenta nuevamente.
+          </Message>
+          <RetryButton onClick={refetch}>Reintentar</RetryButton>
         </div>
       )}
 
       {!loading && !error && album && (
-        <section className="song-detail">
+        <DetailCard>
           {album.strAlbumThumb && (
-            <img
-              src={album.strAlbumThumb}
-              alt={album.strAlbum}
-              className="detail-image"
-            />
+            <DetailImage src={album.strAlbumThumb} alt={album.strAlbum} />
           )}
 
-          <h1>{album.strAlbum}</h1>
+          <DetailTitle>{album.strAlbum}</DetailTitle>
 
-          <p>
+          <DetailText>
             <strong>Artista:</strong> {album.strArtist}
-          </p>
+          </DetailText>
 
-          <p>
+          <DetailText>
             <strong>Álbum:</strong> {album.strAlbum}
-          </p>
+          </DetailText>
 
-          <p>
+          <DetailText>
             <strong>Año de lanzamiento:</strong> {album.intYearReleased}
-          </p>
+          </DetailText>
 
           {album.strGenre && (
-            <p>
+            <DetailText>
               <strong>Género:</strong> {album.strGenre}
-            </p>
+            </DetailText>
           )}
 
           {album.strDescriptionEN && (
-            <p>
+            <DetailText>
               <strong>Descripción:</strong> {album.strDescriptionEN}
-            </p>
+            </DetailText>
           )}
-        </section>
+        </DetailCard>
       )}
 
       {!loading && !error && !album && (
-        <p>No se encontraron detalles para este álbum.</p>
+        <Message>No se encontraron detalles para este álbum.</Message>
       )}
-    </main>
+    </Main>
   );
 }
 
